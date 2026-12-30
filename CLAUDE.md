@@ -76,6 +76,7 @@ A customer brings a water sample to the counter. Staff find the customer, enter 
 
 ## Code style & gotchas
 - Click handlers (`save_test`, `save_purchase`, `save_fix`…) live **next to the dialog that uses them**, defined before the button that passes them (`on_click=name`). `schedule_retest` stays near the top since several places call it. Never put a `def` between a `with` line and its body.
+- **Learning assignment:** code changes are not allowed. The required `no-code-changes` GitHub check rejects pull requests that change anything except Markdown documentation or the guard's policy files; those files require owner review. This prevents code from landing on `main`; it cannot prevent local or uncommitted edits.
 - NiceGUI 3.x `ui.table` **copies** `rows`, so insert into BOTH the data list and `table.rows` (newest on top with `.insert(0, row)`), then `table.update()`. Duplicate-key warnings in F12 → rows need a unique `id` + `row_key=`.
 - No `#` comments inside Vue template strings (`body-cell` slots); check the F12 Console.
 - `.classes()` is Tailwind, `.props()` is Quasar (Tailwind in props is silently ignored).

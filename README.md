@@ -10,6 +10,8 @@ Built by Mack Musial for the CIS 422 capstone at Saginaw Valley State University
 
 **Phase 2 (Spring 2027):** PostgreSQL database, editable test ranges, gallons calculation, and a locally run, fine-tuned AI model (Llama through Ollama).
 
+This is a learning assignment: pull requests may change Markdown documentation only. The required `No code changes` check rejects other changes before they can merge to `main`; the guard's own policy files require owner review. This does not prevent local edits.
+
 ## Features
 
 - **Find a customer** by name or phone from any screen

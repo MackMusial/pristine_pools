@@ -1,0 +1,58 @@
+name: No code changes
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  no-code-changes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reject non-documentation changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          import sys
+
+          changed = subprocess.check_output(
+              [
+                  'git',
+                  'diff',
+                  '--name-only',
+                  '-z',
+                  f'{os.environ["BASE_SHA"]}...{os.environ["HEAD_SHA"]}',
+              ]
+          ).decode().split('\0')
+          changed = [path for path in changed if path]
+          guard_files = {
+              '.github/CODEOWNERS',
+              '.github/workflows/no-code-changes.yml',
+          }
+          rejected = [
+              path for path in changed
+              if not path.lower().endswith('.md') and path not in guard_files
+          ]
+
+          if rejected:
+              print(
+                  'Only Markdown documentation or guarded policy-file changes are allowed '
+                  'in this learning assignment.'
+              )
+              print('Rejected files:')
+              print('\n'.join(f'  {path}' for path in rejected))
+              sys.exit(1)
+
+          print('Documentation-only change; no code files changed.')
+          PY
