@@ -1,0 +1,22 @@
+{
+    "context": {
+        "fileName": [
+            "AGENTS.md",
+            "GEMINI.md"
+        ]
+    },
+    "hooks": {
+        "BeforeTool": [
+            {
+                "matcher": "write_file|replace",
+                "hooks": [
+                    {
+                        "name": "block-code-edits",
+                        "type": "command",
+                        "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/block-code-edits.sh\""
+                    }
+                ]
+            }
+        ]
+    }
+}

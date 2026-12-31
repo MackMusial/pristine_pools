@@ -1,0 +1,11 @@
+{
+    "version": 1,
+    "hooks": {
+        "preToolUse": [
+            {
+                "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/block-code-edits.sh\"",
+                "matcher": "Write|Delete"
+            }
+        ]
+    }
+}
