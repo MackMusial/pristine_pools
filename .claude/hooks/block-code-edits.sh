@@ -13,4 +13,11 @@ if [[ "$input" =~ $pattern ]]; then
     exit 2
 fi
 
+guard='"file_path"[[:space:]]*:[[:space:]]*"([^"]*\.claude[/\\]+(hooks[/\\]+[^"]*|settings(\.local)?\.json))"'
+
+if [[ "$input" =~ $guard ]]; then
+    echo "Blocked: this file is part of the hook that keeps Claude from writing code. A person has to change ${BASH_REMATCH[1]}." >&2
+    exit 2
+fi
+
 exit 0

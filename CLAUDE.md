@@ -75,7 +75,7 @@ A customer brings a water sample to the counter. Staff find the customer, enter 
 - **Desktop/PC only** (decided 2026-11-02): no phone layout. The `md:` classes on the Customer page set column height and inner scrolling on desktop, so leave them.
 
 ## Code style & gotchas
-- **Learning project: people write 100% of the code.** Claude teaches, reviews and guides, and never edits code files, including through shell commands. A PreToolUse hook (`.claude/hooks/block-code-edits.sh`) blocks Edit/Write on `.py/.ipynb/.html/.css/.js/.sql`; Markdown is fine.
+- **Learning project: people write 100% of the code.** Claude teaches, reviews and guides, and never edits code files, including through shell commands. A PreToolUse hook (`.claude/hooks/block-code-edits.sh`) blocks Edit/Write on `.py/.ipynb/.html/.css/.js/.sql` and on the hook's own files (`.claude/hooks/`, `.claude/settings.json`); Markdown is fine.
 - Click handlers (`save_test`, `save_purchase`, `save_fix`…) live **next to the dialog that uses them**, defined before the button that passes them (`on_click=name`). `schedule_retest` stays near the top since several places call it. Never put a `def` between a `with` line and its body.
 - NiceGUI 3.x `ui.table` **copies** `rows`, so insert into BOTH the data list and `table.rows` (newest on top with `.insert(0, row)`), then `table.update()`. Duplicate-key warnings in F12 → rows need a unique `id` + `row_key=`.
 - No `#` comments inside Vue template strings (`body-cell` slots); check the F12 Console.
